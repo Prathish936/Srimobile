@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CartPage.aspx.cs" Inherits="Srimobile.User.CartPage" %>
-<!DOCTYPE html>
+
 <html>
 <head runat="server">
     <title>Your Cart</title>
@@ -13,17 +13,20 @@
         body{
             background:#faf7f2;
         }
+
         .cart-wrap{
             background:#fff;
             border-radius:14px;
             padding:20px;
             box-shadow:0 10px 30px rgba(0,0,0,.06);
         }
+
         .cart-img{
             width:60px;
             height:60px;
             object-fit:contain;
         }
+
         .qty-btn{
             width:32px;
             height:32px;
@@ -31,14 +34,31 @@
             border-radius:8px;
             background:#eee;
         }
+
+        /* ✅ PERFECT RED CLOSE BUTTON */
         .cart-close{
             position:absolute;
-            right:20px;
             top:20px;
-            font-size:22px;
-            color:#333;
+            right:20px;
+            width:45px;
+            height:45px;
+            background:#dc3545;
+            color:#fff;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:18px;
             text-decoration:none;
+            box-shadow:0 6px 15px rgba(220,53,69,0.4);
+            transition:0.3s;
         }
+
+        .cart-close:hover{
+            background:#b02a37;
+            transform:scale(1.1);
+        }
+
         .summary{
             background:#fff;
             border-radius:14px;
@@ -53,8 +73,8 @@
 
 <div class="container mt-5 mb-5 position-relative">
 
-    <!-- Close -->
-    <a href="Product.aspx" class="cart-close">
+    <!-- CLOSE BUTTON -->
+    <a href='<%= ResolveUrl("~/User/Product.aspx") %>' class="cart-close">
         <i class="fa fa-times"></i>
     </a>
 
@@ -64,10 +84,10 @@
 
         <!-- LEFT CART -->
         <div class="col-lg-8">
-
             <div class="cart-wrap">
 
                 <asp:Repeater ID="rptCart" runat="server" OnItemCommand="rptCart_ItemCommand">
+
                     <HeaderTemplate>
                         <div class="row fw-bold mb-3">
                             <div class="col-2">Product</div>
@@ -98,24 +118,24 @@
                             <div class="col-2">
                                 <asp:Button runat="server" Text="-" CssClass="qty-btn"
                                     CommandName="minus"
-                                    CommandArgument='<%# Eval("ProductId") %>' />
+                                    CommandArgument='<%# Eval("ProductID") %>' />
 
                                 <span class="mx-2 fw-bold"><%# Eval("Qty") %></span>
 
                                 <asp:Button runat="server" Text="+" CssClass="qty-btn"
                                     CommandName="plus"
-                                    CommandArgument='<%# Eval("ProductId") %>' />
+                                    CommandArgument='<%# Eval("ProductID") %>' />
                             </div>
 
                             <div class="col-2 fw-bold">
                                 ₹ <%# Eval("RowTotal") %>
                             </div>
 
-                            <div class="col-1">
+                            <div class="col-1 text-center">
                                 <asp:LinkButton runat="server"
                                     CssClass="text-danger"
                                     CommandName="remove"
-                                    CommandArgument='<%# Eval("ProductId") %>'>
+                                    CommandArgument='<%# Eval("ProductID") %>'>
                                     <i class="fa fa-trash"></i>
                                 </asp:LinkButton>
                             </div>
@@ -126,12 +146,10 @@
                 </asp:Repeater>
 
             </div>
-
         </div>
 
         <!-- RIGHT SUMMARY -->
         <div class="col-lg-4">
-
             <div class="summary">
 
                 <h5 class="fw-bold">Cart Total</h5>
@@ -141,16 +159,19 @@
                     ₹ <asp:Label ID="lblGrandTotal" runat="server" />
                 </h3>
 
-                <asp:Button runat="server"
-                    Text="Proceed to Checkout"
-                    CssClass="btn btn-warning w-100 mt-3" />
+
+
+                   <asp:LinkButton ID="btncheckout" runat="server"
+       CssClass="btn btn-warning w-100 mt-3"
+       OnClick="btncheckout_Click">
+       Proceed to Checkout
+   </asp:LinkButton>
 
                 <a href="Product.aspx" class="d-block text-center mt-3">
                     ← Continue Shopping
                 </a>
 
             </div>
-
         </div>
 
     </div>
@@ -158,6 +179,7 @@
 </div>
 
 </form>
+
 </body>
 </html>
 

@@ -11,9 +11,58 @@ namespace Srimobile.User
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            UpdateCartBadge();
+            if (!IsPostBack)
+            {
+                string page = System.IO.Path.GetFileName(Request.Path);
 
+                if (page == "Home.aspx" || page == "Product.aspx")
+                {
+                    searchBoxArea.Visible = true;
+                }
+                else
+                {
+                    searchBoxArea.Visible = false;
+                }
+            }
+        }
+        // CART BADGE
+
+        
+            private void UpdateCartBadge()
+            {
+               
+            if (Session["Cart"] != null)
+            {
+                var cart = (Dictionary<int, int>)Session["Cart"];
+                int totalQty = cart.Values.Sum();
+
+                lblCartCount.Text = totalQty.ToString();
+                lblCartCount.Visible = totalQty > 0;
+            }
+            else
+            {
+                lblCartCount.Text = "0";
+                lblCartCount.Visible = false;
+            }
         }
 
+
+
+
+
+        // SEARCH
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            string keyword = txtSearch.Text.Trim();
+
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                Response.Redirect("Product.aspx?search=" + keyword);
+            }
+        }
+
+        // NAVIGATION BUTTONS
         protected void btn_Home_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/User/Home.aspx");
@@ -33,6 +82,7 @@ namespace Srimobile.User
         {
             Response.Redirect("~/User/Contact.aspx");
         }
+        // FOOTER LINKS
 
         protected void btnFooterHome_Click(object sender, EventArgs e)
         {
@@ -54,6 +104,7 @@ namespace Srimobile.User
             Response.Redirect("~/User/Contact.aspx");
         }
 
+        //CATEGORY LINKS
         protected void lnkMobiles_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/User/Product.aspx?category=Mobiles");
@@ -88,5 +139,15 @@ namespace Srimobile.User
         {
             Response.Redirect("~/User/Product.aspx?category=Accessories");
         }
+
+
+        protected void lnkProfile_Click(object sender, EventArgs e)
+        {
+            if (Session["UserID"] == null)
+                Response.Redirect("~/User/UserLogin.aspx");
+            else
+                Response.Redirect("~/User/UserProfile.aspx");
+        }
+
     }
 }

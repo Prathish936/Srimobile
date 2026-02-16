@@ -130,8 +130,41 @@ namespace Srimobile.Admin
                         ViewState["i3"] = dr["Image3"].ToString();
                         ViewState["i4"] = dr["Image4"].ToString();
                         ViewState["i5"] = dr["Image5"].ToString();
+
+                    // Image preview show pannum
+                    if (!string.IsNullOrEmpty(dr["Image1"].ToString()))
+                    {
+                        imgPreview1.ImageUrl = "~/ProductImages/" + dr["Image1"].ToString();
+                        imgPreview1.Visible = true;
                     }
+
+                    if (!string.IsNullOrEmpty(dr["Image2"].ToString()))
+                    {
+                        imgPreview2.ImageUrl = "~/ProductImages/" + dr["Image2"].ToString();
+                        imgPreview2.Visible = true;
+                    }
+
+                    if (!string.IsNullOrEmpty(dr["Image3"].ToString()))
+                    {
+                        imgPreview3.ImageUrl = "~/ProductImages/" + dr["Image3"].ToString();
+                        imgPreview3.Visible = true;
+                    }
+
+                    if (!string.IsNullOrEmpty(dr["Image4"].ToString()))
+                    {
+                        imgPreview4.ImageUrl = "~/ProductImages/" + dr["Image4"].ToString();
+                        imgPreview4.Visible = true;
+                    }
+
+                    if (!string.IsNullOrEmpty(dr["Image5"].ToString()))
+                    {
+                        imgPreview5.ImageUrl = "~/ProductImages/" + dr["Image5"].ToString();
+                        imgPreview5.Visible = true;
+                    }
+
+
                 }
+            }
                 catch (Exception ex)
                 {
                     ScriptManager.RegisterStartupScript(

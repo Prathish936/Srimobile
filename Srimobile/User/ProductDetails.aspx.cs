@@ -83,31 +83,36 @@ namespace Srimobile.User
                 }
             }
 
-            // -------------------------------
-            // ✅ Recently viewed method
-            // -------------------------------
-            private void AddToRecentlyViewed(int productId)
-            {
-                List<int> list;
+        // -------------------------------
+        // ✅ Recently viewed method
+        // -------------------------------
+        private void AddToRecentlyViewed(int productId)
+        {
+            List<int> list;
 
-                if (Session["RecentProducts"] == null)
-                    list = new List<int>();
-                else
-                    list = (List<int>)Session["RecentProducts"];
+            if (Session["RecentProducts"] == null)
+                list = new List<int>();
+            else
+                list = (List<int>)Session["RecentProducts"];
 
-                list.Remove(productId);
-                list.Insert(0, productId);
+            // Remove duplicate
+            list.Remove(productId);
 
-                if (list.Count > 4)
-                    list = list.Take(4).ToList();
+            // Add latest at top
+            list.Insert(0, productId);
 
-                Session["RecentProducts"] = list;
-            }
+            // ✅ Keep only 4 products
+            if (list.Count > 4)
+                list = list.Take(4).ToList();
 
-            // -------------------------------
-            // Thumbnail click
-            // -------------------------------
-            protected void Thumb_Click(object sender, EventArgs e)
+            Session["RecentProducts"] = list;
+        }
+
+
+        // -------------------------------
+        // Thumbnail click
+        // -------------------------------
+        protected void Thumb_Click(object sender, EventArgs e)
             {
                 ImageButton imgBtn = sender as ImageButton;
 
@@ -130,7 +135,23 @@ namespace Srimobile.User
             // -------------------------------
             protected void btnAddToCart_Click(object sender, EventArgs e)
             {
-            Response.Redirect("~/User/CartPage.aspx");
+                int productId = Convert.ToInt32(Request.QueryString["id"]);
+
+                Dictionary<int,int> cart;
+
+                if (Session["Cart"] == null)
+                    cart = new Dictionary<int,int>();
+                else
+                    cart = (Dictionary<int,int>)Session["Cart"];
+
+                if (cart.ContainsKey(productId))
+                    cart[productId]++; // increment quantity
+                else
+                    cart[productId] = 1; // add first unit
+
+                Session["Cart"] = cart;
+                Response.Redirect(Request.RawUrl); // Refresh page
+      
         }
 
             // -------------------------------

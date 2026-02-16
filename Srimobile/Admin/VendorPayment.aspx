@@ -98,7 +98,7 @@ CssClass="form-control" />
 <div class="text-end mt-3">
 <asp:Button ID="btnSave" runat="server"
 Text="Save Payment"
-CssClass="btn btn-success" OnClick="btnSave_Click"
+CssClass="btn btn-warning" OnClick="btnSave_Click"
  />
 
 <asp:Button ID="btnClear" runat="server"

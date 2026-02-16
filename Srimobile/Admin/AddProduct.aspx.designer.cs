@@ -96,6 +96,15 @@ namespace Srimobile.Admin
         protected global::System.Web.UI.WebControls.FileUpload fuMain;
 
         /// <summary>
+        /// imgPreview1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgPreview1;
+
+        /// <summary>
         /// fuImg1 control.
         /// </summary>
         /// <remarks>
@@ -103,6 +112,15 @@ namespace Srimobile.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fuImg1;
+
+        /// <summary>
+        /// imgPreview2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgPreview2;
 
         /// <summary>
         /// fuImg2 control.
@@ -114,6 +132,15 @@ namespace Srimobile.Admin
         protected global::System.Web.UI.WebControls.FileUpload fuImg2;
 
         /// <summary>
+        /// imgPreview3 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgPreview3;
+
+        /// <summary>
         /// fuImg3 control.
         /// </summary>
         /// <remarks>
@@ -123,6 +150,15 @@ namespace Srimobile.Admin
         protected global::System.Web.UI.WebControls.FileUpload fuImg3;
 
         /// <summary>
+        /// imgPreview4 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgPreview4;
+
+        /// <summary>
         /// fuImg4 control.
         /// </summary>
         /// <remarks>
@@ -130,6 +166,15 @@ namespace Srimobile.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fuImg4;
+
+        /// <summary>
+        /// imgPreview5 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgPreview5;
 
         /// <summary>
         /// btnSave control.

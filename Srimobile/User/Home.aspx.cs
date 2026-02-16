@@ -14,40 +14,41 @@ namespace Srimobile.User
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+           
                 if (!IsPostBack)
                 {
-                    LoadRecentlyViewed();
+                    LoadLatestProducts();
+                    LoadRecentProducts();
                 }
             }
 
-            private void LoadRecentlyViewed()
+            private void LoadLatestProducts()
             {
-                if (Session["RecentProducts"] == null)
-                    return;
-
-                List<int> ids = Session["RecentProducts"] as List<int>;
-
-                if (ids == null || ids.Count == 0)
-                    return;
-
                 Srimobile.Admin.ProductDAL dal =
                     new Srimobile.Admin.ProductDAL();
 
-                DataTable dt = dal.GetProductsByIds(ids);
+                DataTable dt = dal.GetAllProducts();
 
-                rptRecent.DataSource = dt;
-                rptRecent.DataBind();
+                rptLatest.DataSource = dt;
+                rptLatest.DataBind();
             }
-        // ✅ Add to cart button handler
-        protected void rptRecent_ItemCommand(object source, RepeaterCommandEventArgs e)
-        {
-            if (e.CommandName == "AddToCart")
-            {
-                int productId = Convert.ToInt32(e.CommandArgument);
 
-                // temporary action
-                Response.Redirect("ProductDetails.aspx?id=" + productId);
+            private void LoadRecentProducts()
+            {
+                if (Session["RecentProducts"] != null)
+                {
+                    List<int> ids =
+                        (List<int>)Session["RecentProducts"];
+
+                    Srimobile.Admin.ProductDAL dal =
+                        new Srimobile.Admin.ProductDAL();
+
+                    DataTable dt =
+                        dal.GetProductsByIds(ids);
+
+                    rptRecent.DataSource = dt;
+                    rptRecent.DataBind();
+                }
             }
         }
-    }
     }

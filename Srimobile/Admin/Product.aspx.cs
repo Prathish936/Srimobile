@@ -7,93 +7,81 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Srimobile.Admin;
+
 
 namespace Srimobile.Admin
 {
-    public partial class Product : System.Web.UI.Page
-    {
-      
-        protected void Page_Load(object sender, EventArgs e)
+   
+        public partial class Product : System.Web.UI.Page
         {
-            
-        
+            ProductDAL dal = new ProductDAL();
+
+            protected void Page_Load(object sender, EventArgs e)
+            {
                 if (!IsPostBack)
                 {
-                    LoadData();
+                    LoadProducts();
 
                     if (Session["toast"] != null)
                     {
                         ScriptManager.RegisterStartupScript(
                             this, GetType(),
-                            "t", "showToast('" + Session["toast"].ToString().Replace("'", "") + "');", true);
+                            "t",
+                            "showToast('" + Session["toast"].ToString().Replace("'", "") + "');",
+                            true);
 
                         Session["toast"] = null;
                     }
                 }
             }
 
-            // -------------------------
-            // Load product list
-            // -------------------------
-            void LoadData()
+            private void LoadProducts()
             {
-                try
-                {
-                    ProductDAL dal = new ProductDAL();
-                    gv.DataSource = dal.GetAllProducts();
-                    gv.DataBind();
-                }
-                catch (Exception ex)
-                {
-                    ScriptManager.RegisterStartupScript(
-                        this, GetType(),
-                        "t", "showToast('Error : " + ex.Message.Replace("'", "") + "');", true);
-                }
+                DataTable dt = dal.GetAllProducts();
+                gvProducts.DataSource = dt;
+                gvProducts.DataBind();
             }
 
-            // -------------------------
-            // Edit / Delete
-            // -------------------------
-            protected void gv_RowCommand(object sender, GridViewCommandEventArgs e)
+            protected void btnAddProduct_Click(object sender, EventArgs e)
             {
-                // EDIT
-                if (e.CommandName == "editrow")
+                Response.Redirect("AddProduct.aspx");
+            }
+
+            protected void gvProducts_RowCommand(object sender, GridViewCommandEventArgs e)
+            {
+                if (e.CommandName == "EditRow")
                 {
                     Response.Redirect("AddProduct.aspx?id=" + e.CommandArgument);
                 }
 
-                // DELETE
-                if (e.CommandName == "delrow")
+                if (e.CommandName == "DeleteRow")
                 {
-                    try
-                    {
-                        ProductDAL dal = new ProductDAL();
-                        string msg;
+                    string msg;
+                    dal.DeleteProduct(Convert.ToInt32(e.CommandArgument), out msg);
 
-                        bool result = dal.DeleteProduct(
-                            Convert.ToInt32(e.CommandArgument),
-                            out msg
-                        );
-
-                        Session["toast"] = msg;
-
-                        LoadData();
-                    }
-                    catch (Exception ex)
-                    {
-                        ScriptManager.RegisterStartupScript(
-                            this, GetType(),
-                            "t", "showToast('Error : " + ex.Message.Replace("'", "") + "');", true);
-                    }
+                    Session["toast"] = msg;
+                    LoadProducts();
                 }
             }
 
-            // -------------------------
-            // Add new product button
-            // -------------------------
-            protected void btnAddProduct_Click(object sender, EventArgs e)
+            protected void txtSearch_TextChanged(object sender, EventArgs e)
             {
-                Response.Redirect("~/Admin/AddProduct.aspx");
+                DataTable dt = dal.GetAllProducts();
+
+                if (!string.IsNullOrEmpty(txtSearch.Text))
+                {
+                    DataView dv = dt.DefaultView;
+                    dv.RowFilter = "ProductName LIKE '%" +
+                                   txtSearch.Text.Replace("'", "''") + "%'";
+                    gvProducts.DataSource = dv;
+                }
+                else
+                {
+                    gvProducts.DataSource = dt;
+                }
+
+                gvProducts.DataBind();
             }
         }
     }

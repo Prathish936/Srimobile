@@ -16,7 +16,7 @@ body{
 }
 
 /* close button */
-.pd-close{
+/*.pd-close{
     position:absolute;
     top:14px;
     right:14px;
@@ -31,6 +31,30 @@ body{
 
 .pd-close:hover{
     background:#e5e7eb;
+}*/
+
+
+.pd-close{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:45px;
+    height:45px;
+    background:#dc3545;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    text-decoration:none;
+    box-shadow:0 6px 15px rgba(220,53,69,0.4);
+    transition:0.3s;
+}
+
+.pd-close:hover{
+    background:#b02a37;
+    transform:scale(1.1);
 }
 
 /* LEFT IMAGE PART */
