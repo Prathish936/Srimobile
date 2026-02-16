@@ -1,9 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="User.master.cs" Inherits="Srimobile.User.User" %>
-
-
-
-
-
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="User.master.cs" Inherits="Srimobile.User.User"%>
 <!DOCTYPE html>
 <html lang="en">
 <head runat="server">
@@ -294,9 +289,10 @@
                                 placeholder="Search products..." />
 
                             <asp:LinkButton ID="btnSearch" runat="server"
-                                CssClass="btn btn-warning">
+                                CssClass="btn btn-warning" OnClick="btnSearch_Click">
                                 
             <i class="fa fa-search"></i>
+
                             </asp:LinkButton>
 
                         </div>
@@ -331,12 +327,15 @@
 
 
 
-                    <a class="nav-icon" href="Login.aspx">
-                        <i class="fas fa-user"></i>
-                    </a>
+                   <asp:LinkButton ID="lnkProfile" runat="server"
+    CssClass="nav-icon"
+    OnClick="lnkProfile_Click">
+    <i class="fas fa-user"></i>
+</asp:LinkButton>
                 </div>
 
             </div>
+            
 
         </nav>
 

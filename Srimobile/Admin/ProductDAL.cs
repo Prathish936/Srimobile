@@ -9,15 +9,14 @@ using System.Web;
 namespace Srimobile.Admin
 {
     public class ProductDAL
-    {
-        
-            // ✅ Use only ONE connection string variable
+   
+        {
             private readonly string conStr =
                 ConfigurationManager.ConnectionStrings["con"].ConnectionString;
 
-            // -------------------------
-            // INSERT / UPDATE
-            // -------------------------
+            // =========================================
+            // SAVE / UPDATE PRODUCT
+            // =========================================
             public bool SaveProduct(
                 int productId,
                 string name,
@@ -50,14 +49,13 @@ namespace Srimobile.Admin
                         cmd.Parameters.AddWithValue("@Category", category);
                         cmd.Parameters.AddWithValue("@Price", price);
                         cmd.Parameters.AddWithValue("@Quantity", quantity);
-                        cmd.Parameters.AddWithValue("@Description", description);
-                        cmd.Parameters.AddWithValue("@Specifications", specifications);
-
-                        cmd.Parameters.AddWithValue("@Image1", (object)image1 ?? DBNull.Value);
-                        cmd.Parameters.AddWithValue("@Image2", (object)image2 ?? DBNull.Value);
-                        cmd.Parameters.AddWithValue("@Image3", (object)image3 ?? DBNull.Value);
-                        cmd.Parameters.AddWithValue("@Image4", (object)image4 ?? DBNull.Value);
-                        cmd.Parameters.AddWithValue("@Image5", (object)image5 ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Description", description ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Specifications", specifications ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Image1", image1 ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Image2", image2 ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Image3", image3 ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Image4", image4 ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Image5", image5 ?? (object)DBNull.Value);
 
                         con.Open();
                         cmd.ExecuteNonQuery();
@@ -76,9 +74,9 @@ namespace Srimobile.Admin
                 }
             }
 
-            // -------------------------
+            // =========================================
             // GET PRODUCT BY ID
-            // -------------------------
+            // =========================================
             public DataTable GetProductById(int productId)
             {
                 DataTable dt = new DataTable();
@@ -87,8 +85,8 @@ namespace Srimobile.Admin
                 {
                     try
                     {
-                        SqlCommand cmd = new SqlCommand(
-                            "SELECT * FROM Products WHERE ProductID = @id", con);
+                        SqlCommand cmd =
+                            new SqlCommand("SELECT * FROM Products WHERE ProductID=@id", con);
 
                         cmd.Parameters.AddWithValue("@id", productId);
 
@@ -103,41 +101,9 @@ namespace Srimobile.Admin
                 return dt;
             }
 
-            // -------------------------
-            // ✅ RECENTLY VIEWED – GET PRODUCTS BY IDS
-            // -------------------------
-            public DataTable GetProductsByIds(List<int> ids)
-            {
-                DataTable dt = new DataTable();
-
-                if (ids == null || ids.Count == 0)
-                    return dt;
-
-                string idList = string.Join(",", ids);
-
-                string query = @"
-                SELECT ProductID, ProductName, Price, Image1
-                FROM Products
-                WHERE ProductID IN (" + idList + @")
-                ORDER BY CHARINDEX(CAST(ProductID AS VARCHAR), @ids)";
-
-                using (SqlConnection con = new SqlConnection(conStr))
-                using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    cmd.Parameters.AddWithValue("@ids", idList);
-
-                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                    {
-                        da.Fill(dt);
-                    }
-                }
-
-                return dt;
-            }
-
-            // -------------------------
-            // GET ALL PRODUCTS (Admin list / User list)
-            // -------------------------
+            // =========================================
+            // GET ALL PRODUCTS
+            // =========================================
             public DataTable GetAllProducts()
             {
                 DataTable dt = new DataTable();
@@ -158,11 +124,39 @@ namespace Srimobile.Admin
 
                 return dt;
             }
+        // =========================================
+        // GET PRODUCTS BY IDS (Recently Viewed)
+        // =========================================
+        public DataTable GetProductsByIds(List<int> ids)
+        {
+            DataTable dt = new DataTable();
 
-            // -------------------------
-            // DELETE PRODUCT
-            // -------------------------
-            public bool DeleteProduct(int productId, out string message)
+            if (ids == null || ids.Count == 0)
+                return dt;
+
+            string idList = string.Join(",", ids);
+
+            string query = @"
+        SELECT ProductID, ProductName, Price, Image1
+        FROM Products
+        WHERE ProductID IN (" + idList + @")
+        ORDER BY ProductID DESC";
+
+            using (SqlConnection con = new SqlConnection(conStr))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+            {
+                da.Fill(dt);
+            }
+
+            return dt;
+        }
+
+
+        // =========================================
+        // DELETE PRODUCT
+        // =========================================
+        public bool DeleteProduct(int productId, out string message)
             {
                 message = "";
 

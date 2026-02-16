@@ -67,13 +67,14 @@ letter-spacing: .5px;*/
     }
 
     .btn-save{
-        background:linear-gradient(135deg,#16a34a,#166534);
-        border:none;
-        color:#fff;
-        font-weight:700;
-        padding:10px 28px;
-        border-radius:10px
-    }
+            background:linear-gradient(135deg,#16a34a,#166534);
+    border:none;
+    color:#fff;
+    font-weight:700;
+    padding:10px 28px;
+    border-radius:10px
+}
+    
 </style>
 
 <div class="container-fluid mt-3">
@@ -147,36 +148,83 @@ letter-spacing: .5px;*/
     <i class="fa fa-image text-warning"></i> Images
 </div>
 
-<div class="row g-2">
 
+<div class="row g-3">
+
+    <!-- Main Image -->
     <div class="col-12">
+        <label>Main Image</label>
         <asp:FileUpload ID="fuMain" runat="server" CssClass="form-control" />
+
+        <asp:Image ID="imgPreview1"
+            runat="server"
+            Width="120"
+            CssClass="mt-2"
+            Visible="false" />
     </div>
 
+    <!-- Image 2 -->
     <div class="col-md-3">
+        <label>Image 2</label>
         <asp:FileUpload ID="fuImg1" runat="server" CssClass="form-control" />
+
+        <asp:Image ID="imgPreview2"
+            runat="server"
+            Width="100"
+            CssClass="mt-2"
+            Visible="false" />
     </div>
 
+    <!-- Image 3 -->
     <div class="col-md-3">
+        <label>Image 3</label>
         <asp:FileUpload ID="fuImg2" runat="server" CssClass="form-control" />
+
+        <asp:Image ID="imgPreview3"
+            runat="server"
+            Width="100"
+            CssClass="mt-2"
+            Visible="false" />
     </div>
 
+    <!-- Image 4 -->
     <div class="col-md-3">
+        <label>Image 4</label>
         <asp:FileUpload ID="fuImg3" runat="server" CssClass="form-control" />
+
+        <asp:Image ID="imgPreview4"
+            runat="server"
+            Width="100"
+            CssClass="mt-2"
+            Visible="false" />
     </div>
 
+    <!-- Image 5 -->
     <div class="col-md-3">
+        <label>Image 5</label>
         <asp:FileUpload ID="fuImg4" runat="server" CssClass="form-control" />
+
+        <asp:Image ID="imgPreview5"
+            runat="server"
+            Width="100"
+            CssClass="mt-2"
+            Visible="false" />
     </div>
 
 </div>
 
 
             <!-- ACTION -->
-            <div class="text-end mt-3">
-                <asp:Button ID="btnSave" runat="server"
-                    Text="Save Product" CssClass="btn btn-warning" />
-            </div>
+         <div class="d-flex justify-content-end mt-4">
+
+    <asp:Button ID="btnSave"
+        runat="server"
+        Text="💾 Save Product"
+        CssClass="btn btn-warning px-4"
+        OnClick="btnSave_Click" />
+
+</div>
+
 
         </div>
     </div>

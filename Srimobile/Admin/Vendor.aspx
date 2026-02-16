@@ -124,7 +124,7 @@
 
             <!-- ACTION BUTTONS -->
             <div class="text-end mt-3">
-                <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-success me-1" OnClick="btnSave_Click" />
+                <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-warning me-1" OnClick="btnSave_Click" />
             </div>
 
         </div>

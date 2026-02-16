@@ -1,11 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/User/User.Master" AutoEventWireup="true" CodeBehind="Product.aspx.cs" Inherits="Srimobile.User.Product" %>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    
-
-    <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-
-<style>
+    <style>
     body {
         font-family: 'Poppins', sans-serif;
         background: #f8fafc;
@@ -51,8 +47,16 @@
         text-align: center;
     }
 
-    .product-body h6 { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
-    .product-body p { font-size: 14px; color: #6b7280; }
+    .product-body h6 {
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .product-body p {
+        font-size: 14px;
+        color: #6b7280;
+    }
 
     .price {
         display: block;
@@ -63,7 +67,6 @@
     }
 </style>
 
-<!-- ================= PRODUCTS ================= -->
 <section class="container pb-5">
     <div class="row">
 
@@ -72,10 +75,11 @@
             <div class="filter-box">
                 <h5>Categories</h5>
                 <ul>
-                    <li class="active" onclick="setCategory('all', this)">All</li>
-                    <li onclick="setCategory('mobile', this)">Mobiles</li>
-                    <li onclick="setCategory('accessory', this)">Accessories</li>
-                    <li onclick="setCategory('tv', this)">LED TVs</li>
+                <li><a href="Product.aspx">All</a></li>
+<li><a href="Product.aspx?cat=Mobile">Mobiles</a></li>
+<li><a href="Product.aspx?cat=Accessories">Accessories</a></li>
+<li><a href="Product.aspx?cat=TV">LED TVs</a></li>
+
                 </ul>
             </div>
         </div>
@@ -85,47 +89,49 @@
             <div class="row g-4" id="product-list">
 
                 <asp:Repeater ID="rpProducts" runat="server"
-                    OnItemCommand="rpProducts_ItemCommand">
+    OnItemCommand="rpProducts_ItemCommand">
 
-                    <ItemTemplate>
+    <ItemTemplate>
 
-                        <div class="col-md-4 col-sm-6 product-card-wrapper"
-                             data-category='<%# Eval("Category").ToString().ToLower() %>'>
+        <div class="col-md-4 col-sm-6 product-card-wrapper"
+             data-category='<%# Eval("Category").ToString().ToLower() %>'>
 
-                            <div class="product-card">
+            <div class="product-card">
 
-                                <img src="../ProductImages/<%# Eval("Image1") %>"
-                                     class="img-fluid"
-                                     style="height:200px;object-fit:contain" />
+                <img src="../ProductImages/<%# Eval("Image1") %>"
+                     class="img-fluid"
+                     style="height:200px;object-fit:contain" />
 
-                                <div class="product-body text-center">
+                <div class="product-body text-center">
 
-                                    <h6><%# Eval("ProductName") %></h6>
-                                    <p><%# Eval("Brand") %></p>
+                    <h6><%# Eval("ProductName") %></h6>
+                    <p><%# Eval("Brand") %></p>
 
-                                    <span class="price">₹ <%# Eval("Price") %></span>
+                    <span class="price">
+                        ₹ <%# Eval("Price") %>
+                    </span>
 
-                                    <!-- VIEW DETAILS -->
-                                    <asp:Button runat="server"
-                                        Text="View Details"
-                                        CssClass="btn btn-warning btn-sm w-100 mt-2"
-                                      PostBackUrl='<%# "~/User/ProductDetails.aspx?id=" + Eval("ProductID") %>' />
+                    <asp:Button runat="server"
+                        Text="View Details"
+                        CssClass="btn btn-warning btn-sm w-100 mt-2"
+                        PostBackUrl='<%# "~/User/ProductDetails.aspx?id=" + Eval("ProductID") %>' />
 
+                    <asp:Button runat="server"
+                        Text="Add To Cart"
+                        CssClass="btn btn-dark btn-sm w-100 mt-2"
+                        CommandName="AddToCart"
+                        CommandArgument='<%# Eval("ProductID") %>' />
 
-                                    <!-- ADD TO CART -->
-                                    <asp:Button runat="server"
-                                        Text="Add To Cart"
-                                        CssClass="btn btn-dark btn-sm w-100 mt-2"
-                                        CommandName="AddToCart"
-                                        CommandArgument='<%# Eval("ProductID") %>' />
+                </div>
 
-                                </div>
-                            </div>
-                        </div>
+            </div>
 
-                    </ItemTemplate>
+        </div>
 
-                </asp:Repeater>
+    </ItemTemplate>
+
+</asp:Repeater>
+
 
             </div>
         </div>
@@ -134,4 +140,3 @@
 </section>
 
 </asp:Content>
-

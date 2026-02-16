@@ -11,88 +11,116 @@ namespace Srimobile.User
 {
     public partial class CartPage : System.Web.UI.Page
     {
+        // Use a single DAL instance (avoid shadowing)
+        ProductDAL dal = new ProductDAL();
+
         protected void Page_Load(object sender, EventArgs e)
         {
-          
+           
                 if (!IsPostBack)
                 {
-                    BindCart();
+                    LoadCart();
                 }
-            }
-
-            // ------------------------------------
-            // Bind cart to repeater
-            // ------------------------------------
-            private void BindCart()
+      }
+       
+            private void LoadCart()
             {
-                if (Session["Cart"] == null)
+                Dictionary<int, int> cart = GetCart();
+
+                if (cart.Count == 0)
                 {
                     rptCart.DataSource = null;
                     rptCart.DataBind();
-                    lblGrandTotal.Text = "0";
+                    lblGrandTotal.Text = "0.00";
                     return;
                 }
 
-                DataTable cart = (DataTable)Session["Cart"];
+                DataTable dtAll = dal.GetAllProducts();
+                DataTable dtCart = dtAll.Clone();
 
-                rptCart.DataSource = cart;
-                rptCart.DataBind();
+                dtCart.Columns.Add("Qty", typeof(int));
+                dtCart.Columns.Add("RowTotal", typeof(decimal));
 
                 decimal grandTotal = 0;
 
-                foreach (DataRow row in cart.Rows)
+                foreach (var item in cart)
                 {
-                    grandTotal += Convert.ToDecimal(row["RowTotal"]);
+                    int productId = item.Key;
+                    int qty = item.Value;
+
+                    DataRow[] rows = dtAll.Select("ProductID=" + productId);
+
+                    if (rows.Length > 0)
+                    {
+                        DataRow dr = dtCart.NewRow();
+
+                        dr["ProductID"] = rows[0]["ProductID"];
+                        dr["ProductName"] = rows[0]["ProductName"];
+                        dr["Price"] = rows[0]["Price"];
+                        dr["Image1"] = rows[0]["Image1"];
+
+                        dr["Qty"] = qty;
+
+                        decimal rowTotal =
+                            Convert.ToDecimal(rows[0]["Price"]) * qty;
+
+                        dr["RowTotal"] = rowTotal;
+
+                        grandTotal += rowTotal;
+
+                        dtCart.Rows.Add(dr);
+                    }
                 }
+
+                rptCart.DataSource = dtCart;
+                rptCart.DataBind();
 
                 lblGrandTotal.Text = grandTotal.ToString("0.00");
             }
 
-            // ------------------------------------
-            // Repeater commands (+ , - , remove)
-            // ------------------------------------
-            protected void rptCart_ItemCommand(object source, RepeaterCommandEventArgs e)
+            protected void rptCart_ItemCommand(object source,
+                RepeaterCommandEventArgs e)
             {
-                if (Session["Cart"] == null)
-                    return;
-
-                DataTable cart = (DataTable)Session["Cart"];
+                Dictionary<int, int> cart = GetCart();
 
                 int productId = Convert.ToInt32(e.CommandArgument);
 
-                DataRow row = cart.AsEnumerable()
-                                  .FirstOrDefault(r => Convert.ToInt32(r["ProductID"]) == productId);
-
-                if (row == null)
-                    return;
-
                 if (e.CommandName == "plus")
                 {
-                    int qty = Convert.ToInt32(row["Qty"]);
-                    qty++;
-
-                    row["Qty"] = qty;
-                    row["RowTotal"] = qty * Convert.ToDecimal(row["Price"]);
+                    cart[productId]++;
                 }
                 else if (e.CommandName == "minus")
                 {
-                    int qty = Convert.ToInt32(row["Qty"]);
+                    cart[productId]--;
 
-                    if (qty > 1)
-                    {
-                        qty--;
-                        row["Qty"] = qty;
-                        row["RowTotal"] = qty * Convert.ToDecimal(row["Price"]);
-                    }
+                    if (cart[productId] <= 0)
+                        cart.Remove(productId);
                 }
                 else if (e.CommandName == "remove")
                 {
-                    cart.Rows.Remove(row);
+                    cart.Remove(productId);
                 }
 
                 Session["Cart"] = cart;
-                BindCart();
+
+                LoadCart();
             }
+
+            private Dictionary<int, int> GetCart()
+            {
+                if (Session["Cart"] == null)
+                {
+                    Session["Cart"] = new Dictionary<int, int>();
+                }
+
+                return (Dictionary<int, int>)Session["Cart"];
+            }
+
+       
+        protected void btncheckout_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/User/CheckoutPage.aspx");
         }
     }
 
+    }
